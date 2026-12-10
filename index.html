@@ -740,18 +740,8 @@ input[type=range]{flex:1;accent-color:var(--accent);height:30px}
 .why li{padding:8px 10px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
 .why li.warn{background:#fef3c7;border-color:#fcd34d;color:#78350f}
 @media (prefers-color-scheme:dark){.why li.warn{background:#3b2f0b;border-color:#92400e;color:#fde68a}}
-.mapbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-#map{height:380px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#cfe6ee}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px}
 .legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
-.ar{background:none;border:0}
-.ar svg{display:block}
-.ar span{position:absolute;left:-4px;right:-4px;bottom:-4px;text-align:center;font:800 10px/1 -apple-system,Arial,sans-serif;color:#0f2a35;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-.sp{background:none;border:0}
-.sp .dot{width:28px;height:28px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.4)}
-.sp.sel .dot{width:34px;height:34px;margin:-3px;border-color:#0f2a35;font-size:14px}
-.sp .nm{display:none;position:absolute;left:34px;top:3px;white-space:nowrap;background:#fff;color:#0f2a35;font:700 11px/1 -apple-system,Arial,sans-serif;padding:3px 6px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
-#map.zlab .sp .nm{display:block}
 svg.chart{width:100%;height:auto;display:block;touch-action:manipulation}
 svg.chart text{font:10px -apple-system,Arial,sans-serif;fill:var(--mute)}
 svg.chart text.v{font-weight:700;fill:var(--ink)}
@@ -777,6 +767,43 @@ svg.chart text.v{font-weight:700;fill:var(--ink)}
 .obs button{border:0;background:none;font-size:18px}
 .sl{display:grid;grid-template-columns:90px 1fr 40px;gap:8px;align-items:center;font-size:13px}
 .foot{margin:18px 4px 0;font-size:11.5px;color:var(--mute);text-align:center}
+
+:root{--land:#e3dccb;--coast:#0e7490;--legbg:rgba(255,255,255,.86)}
+@media (prefers-color-scheme:dark){:root{--land:#1c2f38;--coast:#22d3ee;--legbg:rgba(15,37,48,.86)}}
+#map{height:520px;border-radius:12px;overflow:hidden;background:#cfe9ef}
+@media(max-width:700px){#map{height:400px}}
+.leaflet-container{font:inherit;background:transparent}
+.landfill{fill:var(--land)!important}
+.landp{stroke:var(--coast)!important;filter:drop-shadow(0 0 4px rgba(14,116,144,.35))}
+.mapwrap{position:relative}.flowcv{position:absolute;left:0;top:0;pointer-events:none}
+.maplegend{position:absolute;left:10px;right:10px;bottom:24px;z-index:1000;pointer-events:none;background:var(--legbg);border-radius:9px;padding:6px 8px;color:var(--ink)}
+.maplegend i{display:block;height:6px;border-radius:4px}.maplegend div{display:flex;justify-content:space-between;font-size:10px;margin-top:3px}
+.maplegend small{display:block;font-size:10px;margin-bottom:3px;color:var(--mute)}
+.maplegend .lf{justify-content:flex-start;gap:12px}.maplegend .lf span{display:flex;align-items:center;gap:4px}.maplegend .lf i{display:inline-block;width:14px;height:4px}
+.mapdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px}
+.mapdays button,.seg button,.wxrow button,a.btn,#mapRetry{border:1px solid var(--line);background:var(--bg);border-radius:10px;color:var(--ink);padding:7px 12px;font-size:13px}
+.mapdays button{padding:7px 2px;font-size:11px;min-width:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.maprow{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-top:10px}
+.seg button.active,.mapdays button.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:750}
+@media (prefers-color-scheme:dark){.seg button.active,.mapdays button.active{color:#032a33}}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;background:var(--bg);color:var(--ink)}
+.wxbar{margin-top:12px}.wxbar input[type=range]{width:100%;height:36px;margin:0;padding:0;border:0;background:none;accent-color:var(--accent);-webkit-appearance:none;appearance:none}
+#mSlider::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:var(--line)}
+#mSlider::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--accent);border:3px solid var(--card);box-shadow:0 0 0 1px var(--accent)}
+#mSlider::-moz-range-track{height:10px;border-radius:6px;background:var(--line)}
+#mSlider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--card)}
+#mSlider:disabled{opacity:.5}
+.wxlab{text-align:center;font-weight:700;font-size:15px;margin:2px 0 10px}.wxrow{display:flex;justify-content:center;gap:10px}.wxrow button{padding:9px 16px}
+.wxrow button.primary{background:var(--accent);color:#fff;border:0;font-weight:750}
+@media (prefers-color-scheme:dark){.wxrow button.primary{color:#032a33}}
+button:disabled{opacity:.55}
+.smallnote{color:var(--mute);font-size:11px;margin-top:12px}
+.city{position:absolute;left:0;top:0;transform:translate(-50%,6px);white-space:nowrap;color:var(--ink);font:600 10px -apple-system,Arial,sans-serif;text-shadow:0 0 3px var(--card),0 0 4px var(--card),0 0 4px var(--card);pointer-events:none}
+.sp{position:relative}.sp .dot{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--c);border:2px solid #fff;box-shadow:0 0 0 3px #0009}
+.sp.sel .dot{left:-10px;top:-10px;width:20px;height:20px;box-shadow:0 0 0 4px var(--c),0 0 14px 6px var(--c)}
+.sp .pl{position:absolute;background:var(--card);border:1.5px solid var(--c);border-radius:10px;padding:2px 8px;color:var(--ink);text-align:center;white-space:nowrap;line-height:1.25;box-shadow:0 2px 6px #0006}
+.sp .pl b{display:block;font:700 11px -apple-system,Arial,sans-serif}.sp .pl span{font:800 11px -apple-system,Arial,sans-serif;color:var(--ink)}
+.sp.sel .pl{background:var(--c)}.sp.sel .pl b,.sp.sel .pl span{color:#0a1620}
 </style>
 </head>
 <body>
@@ -796,14 +823,14 @@ svg.chart text.v{font-weight:700;fill:var(--ink)}
   <section class="card" id="secTop"></section>
   <section class="card" id="secCond"></section>
   <section class="card" id="secMap">
-    <h2>🗺️ Mappa Sicilia <small id="mapWhen"></small></h2>
-    <div class="mapbar" id="mapbar"></div>
-    <div id="map"></div>
-    <div class="legend">
-      <span><b style="background:var(--wind)"></b>Vento (km/h, verso cui soffia)</span>
-      <span><b style="background:var(--wave)"></b>Onde (m, verso cui viaggiano)</span>
-      <span><b style="background:#10b981"></b>Spot (punteggio)</span>
-    </div>
+    <h2>🗺️ Sicilia · vento, onde e spot <small id="mapUpdated"></small></h2>
+    <div class="mapdays" id="mapDays"></div>
+    <div class="mapwrap"><div id="map" role="region" aria-label="Mappa della Sicilia con vento, onde e spot"></div><div class="maplegend" id="mLegend"><small id="legendTitle"></small><i id="legendBar"></i><div id="legendTicks"></div><div class="lf" id="legendFlow"></div></div></div>
+    <div class="wxbar"><input id="mSlider" type="range" min="0" max="0" value="0" disabled aria-label="Ora della previsione"><div class="wxlab" id="mTime"></div><div class="wxrow"><button id="mPrev" type="button" aria-label="Ora precedente" disabled>←</button><button id="mPlay" class="primary" type="button" disabled>▶ Play</button><button id="mNext" type="button" aria-label="Ora successiva" disabled>→</button></div></div>
+    <div class="maprow"><div class="seg" id="layerSeg"><button type="button" data-l="wave">Onde</button><button type="button" data-l="wind">Vento</button><button type="button" data-l="both" class="active">Entrambi</button></div><div class="seg" id="speedSeg"><button type="button" data-s=".5">½×</button><button type="button" data-s="1" class="active">1×</button><button type="button" data-s="2">2×</button><button type="button" data-s="4">4×</button></div></div>
+    <div class="maprow"><div class="seg"><button type="button" id="zSpots">Zona spot</button><button type="button" id="zSicily">Tutta la Sicilia</button><button type="button" id="mapRetry">Ricarica</button><a class="btn" href="https://www.windy.com/38.05/13.9?waves,38.05,13.9,7" target="_blank" rel="noopener">Apri su Windy ↗</a></div></div>
+    <p class="smallnote" id="mapStatus" role="status"></p>
+    <p class="smallnote">Il colore è l'altezza delle onde (Onde / Entrambi) o la velocità del vento (Vento): più è chiaro e azzurro, più il mare è calmo. Scie viola = direzione delle onde, scie blu = vento. I cerchi sono i nostri spot, colorati dal punteggio bagno 0–100 (rosso sconsigliato, verde perfetto). Previsioni di modello su una griglia di circa 40 km: vicino alla costa sono indicative. La mappa cambia con il giorno e l'ora scelti sopra.</p>
   </section>
   <section class="card" id="secWind"></section>
   <section class="card" id="secWaves"></section>
@@ -864,10 +891,10 @@ svg.chart text.v{font-weight:700;fill:var(--ink)}
 
 /* ---------- costanti ---------- */
 var SPOTS=[
- {id:'acapulco',name:'Acapulco',lat:38.190576,lon:13.3545987,face:15},
- {id:'capogallo',name:'Capogallo',lat:38.21166,lon:13.32776,face:40},
- {id:'corallo',name:'Baia del Corallo',lat:38.2020758,lon:13.269324,face:10},
- {id:'isola',name:'Isola delle Femmine',lat:38.1985,lon:13.2445,face:0}
+ {id:'acapulco',name:'Acapulco',short:'Acapulco',lat:38.190576,lon:13.3545987,face:15,lab:[14,-12]},
+ {id:'capogallo',name:'Capogallo',short:'Capogallo',lat:38.21166,lon:13.32776,face:40,lab:[8,-62]},
+ {id:'corallo',name:'Baia del Corallo',short:'Corallo',lat:38.2020758,lon:13.269324,face:10,lab:[-60,-62]},
+ {id:'isola',name:'Isola delle Femmine',short:'Isola',lat:38.1985,lon:13.2445,face:0,lab:[-76,-6]}
 ];
 var DOW=['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
 var MON=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
@@ -875,8 +902,6 @@ var CARD16=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','
 var WN8=['Tramontana','Grecale','Levante','Scirocco','Ostro','Libeccio','Ponente','Maestrale'];
 var WAVE_PEN=[[0,0],[0.1,2],[0.2,10],[0.3,22],[0.5,42],[0.8,68],[1.2,90],[1.6,100]];
 var WIND_PEN=[[0,0],[6,2],[10,8],[15,20],[20,38],[25,58],[30,76],[40,100]];
-var GRID_WX=[];[36.5,37,37.5,38,38.5].forEach(function(la){[12.2,12.7,13.2,13.7,14.2,14.7,15.2,15.7].forEach(function(lo){GRID_WX.push([la,lo]);});});
-var GRID_MAR=[[38.6,12.5],[38.6,13.3],[38.6,14.1],[38.6,14.9],[38.55,15.4],[37.95,15.55],[37.4,15.45],[36.9,15.35],[36.45,14.9],[36.4,14.1],[36.45,13.3],[36.7,12.5],[37.6,11.95],[38.2,12.1]];
 var CACHEKEY='mamabagno.cache.v1',CALKEY='mamabagno.cal.v1';
 
 /* ---------- utilita ---------- */
@@ -934,11 +959,9 @@ function spotObj(id){for(var i=0;i<SPOTS.length;i++)if(SPOTS[i].id===id)return S
 function hasData(a){return a&&a.some(function(v){return v!=null;});}
 
 /* ---------- stato ---------- */
-var D=null,NOW=romeNow(),S={spot:'acapulco',date:NOW.date,hour:NOW.hour};
+var D=null,NOW=romeNow(),S={spot:'acapulco',date:NOW.date,hour:NOW.hour,today:NOW.date};
 var CAL={waveSens:1,windSens:1,obs:[]},OFFS={};
-var LAY={wind:true,wave:true,spots:true,zoom:'sicilia',lock:true};
 var MEMO={};
-var map=null,gWind=null,gWave=null,gSpots=null,mapReady=false;
 
 /* ---------- calibrazione ---------- */
 var TARGET={1:10,2:30,3:52,4:76,5:94};
@@ -1024,8 +1047,8 @@ function fetchAll(){
   var u1='https://api.open-meteo.com/v1/forecast?'+qs(sp)+'&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,precipitation_probability,weather_code,cloud_cover,is_day&wind_speed_unit=kmh'+TZ;
   var mv='wave_height,wave_direction,wave_period,sea_surface_temperature';
   var u2='https://marine-api.open-meteo.com/v1/marine?'+qs(sp)+'&hourly='+mv+TZ+'&cell_selection=sea';
-  var u3='https://api.open-meteo.com/v1/forecast?'+qs(GRID_WX)+'&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh'+TZ;
-  var u4='https://marine-api.open-meteo.com/v1/marine?'+qs(GRID_MAR)+'&hourly=wave_height,wave_direction,wave_period'+TZ+'&cell_selection=sea';
+  var u3='https://api.open-meteo.com/v1/forecast?'+qs(GRID)+'&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh'+TZ;
+  var u4='https://marine-api.open-meteo.com/v1/marine?'+qs(GRID)+'&hourly=wave_height,wave_direction,wave_period'+TZ;
   return Promise.all([
     getJSON(u1).then(asArr),
     getJSON(u2).then(asArr).catch(function(){return null;}),
@@ -1034,7 +1057,8 @@ function fetchAll(){
   ]).then(function(r){return {ts:Date.now(),spotsWx:r[0],spotsMar:r[1],gridWx:r[2],gridMar:r[3]};});
 }
 function buildData(r){
-  var d={spots:{},times:r.spotsWx[0].hourly.time,idx:{},gwx:[],gmar:[],ts:r.ts,marineOk:true};
+  var d={spots:{},times:r.spotsWx[0].hourly.time,idx:{},G:[],ts:r.ts,marineOk:true};
+  d.T=d.times;
   d.times.forEach(function(t,i){d.idx[t]=i;});
   SPOTS.forEach(function(s,n){
     var h=r.spotsWx[n].hourly;
@@ -1057,14 +1081,15 @@ function buildData(r){
     if(best)d.spots[s.id].mar=d.spots[best.id].mar;
   });
   d.marineOk=SPOTS.some(function(s){return !!d.spots[s.id].mar;});
-  if(r.gridWx)r.gridWx.forEach(function(g,n){if(g&&g.hourly)d.gwx.push({lat:GRID_WX[n][0],lon:GRID_WX[n][1],ws:g.hourly.wind_speed_10m,wd:g.hourly.wind_direction_10m});});
-  if(r.gridMar)r.gridMar.forEach(function(g,n){if(g&&g.hourly&&hasData(g.hourly.wave_height))d.gmar.push({lat:GRID_MAR[n][0],lon:GRID_MAR[n][1],hm:g.hourly.wave_height,dir:g.hourly.wave_direction,per:g.hourly.wave_period});});
+  if(r.gridMar&&r.gridWx&&r.gridMar.length===GRID.length&&r.gridWx.length===GRID.length&&[r.gridMar[0],r.gridWx[0]].every(function(x){return x&&x.hourly&&x.hourly.time.length===d.times.length&&x.hourly.time[0]===d.times[0];}))
+    d.G=GRID.map(function(_,i){return {m:r.gridMar[i].hourly,w:r.gridWx[i].hourly};});
   return d;
 }
 function setData(r){
-  D=buildData(r);MEMO={};
+  D=buildData(r);MEMO={};NV={};
   var dates=D.times.map(function(t){return t.slice(0,10);});
-  NOW=romeNow();
+  NOW=romeNow();S.today=NOW.date;
+  D.K0=Math.max(0,D.idx[NOW.date+'T00:00']||0);
   if(dates.indexOf(S.date)<0){S.date=NOW.date;S.hour=NOW.hour;}
 }
 function saveCache(r){try{localStorage.setItem(CACHEKEY,JSON.stringify(r));}catch(e){}}
@@ -1165,68 +1190,133 @@ function renderCond(){
   $('#secCond').innerHTML=h;
 }
 
-/* --- mappa --- */
-function arrowIcon(deg,len,color,label){
-  var h=Math.round(len),y1=22+h/2,y2=22-h/2;
-  return L.divIcon({className:'ar',iconSize:[44,44],iconAnchor:[22,22],
-    html:'<svg viewBox="0 0 44 44" width="44" height="44" style="transform:rotate('+deg+'deg)"><line x1="22" y1="'+y1+'" x2="22" y2="'+(y2+3)+'" stroke="'+color+'" stroke-width="3" stroke-linecap="round"/><path d="M22 '+(y2-3)+' L16 '+(y2+7)+' L28 '+(y2+7)+' Z" fill="'+color+'"/></svg><span>'+label+'</span>'});
+/* ===== Collegamento con la mappa dell'app surf ===== */
+var spots=SPOTS;
+var GRID=[];for(var ga=0;ga<8;ga++)for(var gb=0;gb<11;gb++)GRID.push([+(36+ga*.4).toFixed(1),+(11.8+gb*.4).toFixed(1)]);
+var fmt=function(v,n){if(n===undefined)n=1;return Number.isFinite(v)?v.toFixed(n).replace(".",","):"—";};
+var pad2=pad;
+var dayName=function(d,o){return new Date(d+"T12:00:00").toLocaleDateString("it-IT",o);};
+var curK=function(){return idx(S.date,S.hour);};
+var scColor=function(sc){return sc===null||sc===undefined?"#9aa7b0":scoreColor(sc);};
+function setSel(o){setState({spot:o.spot?(o.spot.id||o.spot):undefined,date:o.date,hour:o.hour});}
+function feat(s,k){var c=calcAt(s,k);return c?{wave:c.He,period:c.per,wind:c.w,windDir:c.wd,sc:c.score}:null;}
+var st=function(t){$("#mapStatus").textContent=t;};
+function afterData(){
+  var sl=$("#mSlider");sl.min=D.K0;sl.max=D.T.length-1;sl.disabled=false;$("#mPlay").disabled=false;
+  var p=new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'}).format(new Date(D.ts));
+  $("#mapUpdated").textContent="Aggiornato "+p;
+  renderDays();
+  st(D.G.length?"Tocca uno spot per i dettagli · trascina per spostare la mappa.":"Dati della mappa non disponibili: premi «Ricarica».");
+  renderAll();startFlow();
 }
-function initMap(){
-  if(map||typeof L==='undefined')return;
-  map=L.map('map',{zoomControl:true,attributionControl:false,scrollWheelZoom:false,minZoom:6,maxZoom:13});
-  L.control.attribution({prefix:false}).addTo(map).addAttribution('© OpenStreetMap · © CARTO · Open-Meteo');
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:13}).addTo(map);
-  gWind=L.layerGroup();gWave=L.layerGroup();gSpots=L.layerGroup();
-  setMapView();applyLock();
-  map.on('zoomend',function(){$('#map').classList.toggle('zlab',map.getZoom()>=10);});
-  mapReady=true;
+function wireMap(){
+  legend();
+  $("#mPlay").onclick=function(){play(!R.timer);};$("#mPrev").onclick=function(){stepK(-1);};$("#mNext").onclick=function(){stepK(1);};
+  $("#mSlider").oninput=function(e){var t=D.T[Number(e.target.value)];if(t)setSel({date:t.slice(0,10),hour:+t.slice(11,13)});};
+  seg("#layerSeg","l",function(l){R.layer=l;legend();renderMap();startFlow();});
+  seg("#speedSeg","s",function(v){R.speed=Number(v);if(R.timer)play(true);});
+  $("#zSpots").onclick=fitSpots;$("#zSicily").onclick=fitSicily;$("#mapRetry").onclick=function(){refresh(true);};
 }
-function setMapView(){
-  if(!map)return;
-  if(LAY.zoom==='sicilia')map.fitBounds([[36.35,12.0],[38.95,15.85]],{padding:[4,4]});
-  else map.setView([38.205,13.30],11);
-  $('#map').classList.toggle('zlab',map.getZoom()>=10);
+const COAST=[[[39.9,18.4],[35,18.4],[39.9,18.4],[39.9,18.397],[39.872,18.4],[39.826,18.387],[39.817,18.391],[39.797,18.369],[39.8,18.337],[39.832,18.283],[39.837,18.265],[39.839,18.211],[39.861,18.16],[39.9,18.101],[39.9,16.564],[39.885,16.544],[39.837,16.508],[39.805,16.49],[39.775,16.49],[39.746,16.501],[39.721,16.53],[39.714,16.53],[39.689,16.515],[39.66,16.548],[39.637,16.591],[39.625,16.623],[39.62,16.749],[39.611,16.782],[39.591,16.818],[39.576,16.832],[39.561,16.836],[39.552,16.846],[39.53,16.908],[39.5,16.954],[39.486,17.012],[39.442,17.059],[39.422,17.088],[39.409,17.124],[39.407,17.16],[39.338,17.124],[39.27,17.113],[39.257,17.116],[39.223,17.142],[39.211,17.145],[39.179,17.142],[39.122,17.124],[39.091,17.124],[39.046,17.152],[39.04,17.16],[39.029,17.206],[39.012,17.178],[39.005,17.174],[38.966,17.17],[38.961,17.174],[38.929,17.127],[38.899,17.106],[38.919,17.095],[38.922,17.07],[38.916,17.041],[38.905,17.023],[38.929,16.998],[38.937,16.98],[38.941,16.958],[38.919,16.839],[38.878,16.728],[38.856,16.688],[38.841,16.67],[38.816,16.612],[38.785,16.573],[38.757,16.562],[38.723,16.54],[38.699,16.533],[38.693,16.548],[38.596,16.558],[38.529,16.576],[38.429,16.569],[38.416,16.562],[38.387,16.522],[38.372,16.508],[38.37,16.497],[38.348,16.468],[38.34,16.436],[38.301,16.339],[38.277,16.306],[38.144,16.17],[38.11,16.152],[38.005,16.126],[37.973,16.112],[37.96,16.101],[37.94,16.076],[37.933,16.062],[37.919,16],[37.933,15.943],[37.926,15.763],[37.931,15.734],[37.941,15.709],[37.953,15.684],[37.988,15.644],[38.009,15.637],[38.027,15.637],[38.043,15.658],[38.091,15.622],[38.107,15.626],[38.125,15.64],[38.144,15.648],[38.162,15.648],[38.186,15.637],[38.22,15.633],[38.242,15.651],[38.254,15.684],[38.277,15.788],[38.301,15.813],[38.352,15.831],[38.473,15.903],[38.517,15.918],[38.551,15.918],[38.578,15.9],[38.605,15.871],[38.613,15.849],[38.628,15.835],[38.639,15.835],[38.661,15.846],[38.669,15.864],[38.679,15.903],[38.713,15.968],[38.725,16.004],[38.728,16.047],[38.721,16.119],[38.723,16.137],[38.748,16.18],[38.777,16.202],[38.814,16.216],[38.856,16.22],[38.919,16.216],[38.934,16.206],[38.944,16.191],[38.948,16.17],[38.954,16.155],[39.076,16.083],[39.311,16.044],[39.439,15.997],[39.478,15.957],[39.513,15.932],[39.552,15.878],[39.564,15.867],[39.653,15.838],[39.696,15.806],[39.81,15.784],[39.824,15.77],[39.868,15.781],[39.892,15.774],[39.9,15.766]],[[35.89,14.55],[35.869,14.564],[35.846,14.568],[35.83,14.56],[35.836,14.55],[35.822,14.532],[35.814,14.528],[35.802,14.528],[35.809,14.506],[35.812,14.474],[35.824,14.424],[35.842,14.38],[35.866,14.362],[35.876,14.344],[35.912,14.344],[35.947,14.337],[35.962,14.334],[35.972,14.323],[35.982,14.334],[35.989,14.348],[35.994,14.377],[35.986,14.377],[35.982,14.362],[35.972,14.348],[35.966,14.427],[35.96,14.445],[35.937,14.478],[35.928,14.506],[35.92,14.514],[35.901,14.514],[35.89,14.55]],[[37.94,12.274],[37.938,12.289],[37.946,12.314],[37.933,12.336],[37.928,12.354],[37.926,12.368],[37.914,12.357],[37.912,12.343],[37.918,12.325],[37.926,12.314],[37.919,12.3],[37.921,12.289],[37.929,12.278],[37.94,12.274]],[[38.433,14.967],[38.419,14.967],[38.412,14.982],[38.392,15.003],[38.377,15.007],[38.363,14.985],[38.382,14.964],[38.397,14.949],[38.412,14.946],[38.433,14.96],[38.433,14.967]],[[38.473,14.906],[38.482,14.899],[38.498,14.902],[38.515,14.91],[38.522,14.924],[38.522,14.956],[38.517,14.967],[38.502,14.96],[38.488,14.978],[38.482,14.978],[38.482,14.953],[38.47,14.956],[38.465,14.96],[38.461,14.967],[38.453,14.967],[38.451,14.949],[38.458,14.935],[38.468,14.92],[38.473,14.906]],[[38.549,14.863],[38.539,14.863],[38.552,14.823],[38.571,14.794],[38.585,14.816],[38.585,14.852],[38.581,14.866],[38.569,14.877],[38.549,14.863]],[[35.873,12.861],[35.873,12.868],[35.866,12.876],[35.856,12.876],[35.852,12.872],[35.852,12.858],[35.856,12.85],[35.863,12.847],[35.868,12.847],[35.873,12.861]],[[38.536,14.348],[38.547,14.344],[38.551,14.359],[38.539,14.362],[38.536,14.348]],[[38.576,14.575],[38.566,14.578],[38.561,14.586],[38.558,14.586],[38.556,14.575],[38.561,14.553],[38.574,14.542],[38.586,14.542],[38.588,14.546],[38.585,14.564],[38.576,14.575]],[[38.718,13.171],[38.718,13.185],[38.711,13.196],[38.708,13.196],[38.693,13.178],[38.691,13.164],[38.694,13.153],[38.703,13.153],[38.71,13.156],[38.718,13.171]],[[38.811,15.226],[38.804,15.241],[38.777,15.226],[38.774,15.219],[38.775,15.205],[38.789,15.187],[38.792,15.187],[38.802,15.205],[38.811,15.212],[38.813,15.219],[38.811,15.226]],[[35.51,12.624],[35.508,12.62],[35.501,12.624],[35.493,12.62],[35.489,12.613],[35.491,12.602],[35.494,12.598],[35.516,12.526],[35.521,12.534],[35.521,12.555],[35.515,12.613],[35.513,12.62],[35.511,12.624],[35.51,12.624]],[[37.968,12.073],[37.95,12.08],[37.951,12.066],[37.961,12.048],[37.973,12.037],[37.985,12.03],[37.992,12.037],[37.992,12.055],[37.987,12.066],[37.968,12.073]],[[36.075,14.258],[36.069,14.283],[36.052,14.316],[36.035,14.334],[36.026,14.323],[36.026,14.305],[36.013,14.262],[36.015,14.24],[36.026,14.2],[36.035,14.186],[36.045,14.19],[36.065,14.182],[36.069,14.197],[36.075,14.258]],[[36.835,12.001],[36.806,12.037],[36.79,12.051],[36.768,12.055],[36.741,12.03],[36.746,11.997],[36.766,11.961],[36.79,11.936],[36.812,11.925],[36.828,11.922],[36.842,11.947],[36.84,11.958],[36.828,11.972],[36.823,11.986],[36.825,11.994],[36.835,12.001]],[[38.303,15.529],[38.301,15.558],[38.281,15.615],[38.276,15.651],[38.267,15.648],[38.262,15.644],[38.262,15.626],[38.24,15.583],[38.227,15.568],[38.2,15.561],[38.2,15.576],[38.137,15.529],[38.085,15.5],[37.977,15.392],[37.865,15.302],[37.833,15.284],[37.811,15.266],[37.796,15.241],[37.762,15.212],[37.737,15.208],[37.718,15.219],[37.706,15.219],[37.696,15.216],[37.685,15.201],[37.676,15.198],[37.656,15.198],[37.625,15.183],[37.603,15.18],[37.568,15.165],[37.522,15.115],[37.494,15.097],[37.46,15.09],[37.36,15.093],[37.343,15.097],[37.321,15.111],[37.291,15.18],[37.284,15.219],[37.274,15.237],[37.257,15.252],[37.234,15.262],[37.246,15.244],[37.242,15.237],[37.22,15.219],[37.237,15.223],[37.246,15.216],[37.246,15.205],[37.24,15.194],[37.227,15.198],[37.207,15.183],[37.176,15.194],[37.156,15.216],[37.164,15.234],[37.159,15.248],[37.153,15.248],[37.149,15.23],[37.136,15.234],[37.119,15.248],[37.11,15.266],[37.109,15.288],[37.102,15.302],[37.087,15.309],[37.063,15.302],[37.068,15.288],[37.061,15.28],[37.048,15.284],[37.041,15.291],[37.045,15.313],[37.039,15.32],[37.028,15.331],[37.011,15.331],[37.009,15.324],[37.012,15.313],[37.018,15.309],[37.001,15.27],[36.994,15.273],[36.987,15.262],[36.98,15.27],[36.974,15.27],[36.972,15.244],[36.953,15.198],[36.943,15.176],[36.925,15.158],[36.82,15.108],[36.808,15.108],[36.8,15.093],[36.747,15.118],[36.688,15.136],[36.675,15.133],[36.66,15.115],[36.655,15.093],[36.671,15.054],[36.693,15.032],[36.703,15.007],[36.688,14.982],[36.698,14.956],[36.72,14.92],[36.73,14.881],[36.725,14.848],[36.7,14.78],[36.709,14.776],[36.707,14.762],[36.719,14.744],[36.725,14.686],[36.744,14.672],[36.754,14.658],[36.781,14.582],[36.778,14.568],[36.793,14.488],[36.805,14.478],[36.945,14.395],[36.974,14.37],[37.045,14.28],[37.082,14.208],[37.112,14.125],[37.117,14.089],[37.11,13.977],[37.095,13.938],[37.1,13.894],[37.139,13.833],[37.153,13.794],[37.159,13.75],[37.171,13.714],[37.19,13.682],[37.257,13.599],[37.274,13.57],[37.283,13.534],[37.288,13.488],[37.3,13.452],[37.347,13.372],[37.367,13.329],[37.381,13.311],[37.394,13.279],[37.431,13.254],[37.446,13.225],[37.463,13.207],[37.47,13.189],[37.487,13.174],[37.5,13.052],[37.494,13.027],[37.497,13.016],[37.507,13.009],[37.536,13.002],[37.558,12.973],[37.568,12.944],[37.576,12.861],[37.575,12.782],[37.563,12.699],[37.565,12.66],[37.582,12.638],[37.637,12.595],[37.652,12.577],[37.658,12.562],[37.658,12.523],[37.666,12.505],[37.72,12.465],[37.761,12.458],[37.798,12.426],[37.809,12.429],[37.816,12.444],[37.811,12.447],[37.823,12.465],[37.826,12.462],[37.88,12.48],[37.906,12.465],[37.914,12.465],[37.955,12.49],[37.997,12.505],[38.01,12.505],[38.022,12.494],[38.031,12.523],[38.054,12.548],[38.071,12.577],[38.063,12.609],[38.091,12.652],[38.107,12.656],[38.117,12.663],[38.11,12.706],[38.125,12.724],[38.176,12.721],[38.193,12.732],[38.181,12.739],[38.181,12.76],[38.117,12.789],[38.078,12.818],[38.07,12.829],[38.059,12.858],[38.051,12.868],[38.043,12.868],[38.027,12.901],[38.032,12.944],[38.063,13.027],[38.083,13.063],[38.091,13.07],[38.113,13.07],[38.124,13.066],[38.132,13.056],[38.142,13.056],[38.166,13.088],[38.174,13.084],[38.183,13.088],[38.189,13.102],[38.193,13.113],[38.179,13.156],[38.176,13.207],[38.184,13.232],[38.206,13.239],[38.205,13.264],[38.22,13.318],[38.2,13.329],[38.173,13.372],[38.14,13.372],[38.103,13.39],[38.11,13.513],[38.095,13.542],[38.076,13.538],[38.049,13.556],[38.039,13.588],[38.015,13.621],[38,13.65],[37.988,13.711],[37.98,13.704],[37.982,13.725],[37.973,13.79],[37.997,13.858],[38.004,13.898],[38.029,13.938],[38.037,14.006],[38.049,14.02],[38.024,14.082],[38.022,14.121],[38.029,14.15],[38.015,14.272],[38.017,14.33],[38.029,14.384],[38.049,14.431],[38.037,14.463],[38.044,14.51],[38.081,14.636],[38.122,14.697],[38.157,14.733],[38.161,14.744],[38.161,14.798],[38.176,14.874],[38.188,14.906],[38.186,14.935],[38.159,14.971],[38.152,15.007],[38.152,15.05],[38.132,15.068],[38.129,15.09],[38.156,15.176],[38.183,15.205],[38.242,15.241],[38.249,15.237],[38.262,15.241],[38.265,15.237],[38.265,15.244],[38.254,15.248],[38.23,15.241],[38.216,15.244],[38.21,15.259],[38.206,15.291],[38.233,15.399],[38.254,15.435],[38.267,15.471],[38.297,15.514],[38.303,15.529]],[[37.6,11.3],[35,11.3],[35,9.5],[37.28,9.5],[37.298,9.538],[37.31,9.553],[37.3,9.574],[37.303,9.592],[37.332,9.65],[37.337,9.711],[37.345,9.743],[37.33,9.772],[37.328,9.859],[37.316,9.862],[37.271,9.862],[37.251,9.83],[37.239,9.794],[37.213,9.772],[37.178,9.79],[37.17,9.801],[37.154,9.808],[37.148,9.859],[37.149,9.88],[37.164,9.902],[37.197,9.927],[37.213,9.923],[37.234,9.862],[37.227,9.819],[37.234,9.819],[37.247,9.844],[37.249,9.855],[37.262,9.866],[37.264,9.884],[37.246,9.981],[37.247,9.999],[37.266,10.05],[37.264,10.06],[37.246,10.075],[37.237,10.147],[37.213,10.179],[37.191,10.255],[37.178,10.273],[37.171,10.24],[37.159,10.212],[37.175,10.204],[37.178,10.179],[37.171,10.147],[37.159,10.129],[37.143,10.136],[37.134,10.161],[37.137,10.212],[37.129,10.219],[37.109,10.23],[37.095,10.226],[37.11,10.219],[37.077,10.176],[37.028,10.183],[36.977,10.219],[36.938,10.266],[36.918,10.312],[36.881,10.348],[36.869,10.341],[36.85,10.32],[36.83,10.309],[36.822,10.298],[36.82,10.284],[36.828,10.273],[36.844,10.28],[36.849,10.269],[36.847,10.255],[36.839,10.219],[36.812,10.194],[36.798,10.19],[36.786,10.248],[36.795,10.258],[36.817,10.273],[36.778,10.294],[36.749,10.32],[36.73,10.356],[36.729,10.438],[36.749,10.489],[36.756,10.518],[36.773,10.539],[36.864,10.568],[36.876,10.586],[36.879,10.608],[36.877,10.654],[36.896,10.734],[36.925,10.784],[36.95,10.813],[36.953,10.824],[36.969,10.831],[37.006,10.888],[37.026,10.899],[37.038,10.892],[37.05,10.903],[37.056,10.924],[37.061,10.975],[37.085,11.014],[37.087,11.032],[37.08,11.05],[37.063,11.061],[37.031,11.047],[37.021,11.047],[36.969,11.083],[36.95,11.09],[36.918,11.094],[36.901,11.104],[36.886,11.126],[36.871,11.137],[36.854,11.13],[36.839,11.115],[36.825,11.076],[36.788,11.022],[36.744,10.993],[36.693,10.95],[36.589,10.881],[36.481,10.827],[36.452,10.798],[36.435,10.716],[36.391,10.622],[36.398,10.586],[36.378,10.55],[36.337,10.518],[36.217,10.478],[36.112,10.474],[36.079,10.478],[36.011,10.51],[35.981,10.518],[35.952,10.539],[35.922,10.582],[35.856,10.608],[35.842,10.622],[35.79,10.69],[35.77,10.744],[35.787,10.806],[35.78,10.824],[35.766,10.842],[35.753,10.831],[35.734,10.824],[35.712,10.831],[35.699,10.842],[35.655,10.971],[35.658,11.011],[35.638,11.04],[35.614,11.054],[35.603,11.018],[35.579,11.011],[35.555,11.014],[35.533,11.025],[35.518,11.04],[35.506,11.086],[35.486,11.058],[35.459,11.05],[35.435,11.047],[35.391,11.05],[35.371,11.036],[35.334,11.043],[35.304,11.065],[35.266,11.101],[35.253,11.122],[35.238,11.162],[35.219,11.158],[35.218,11.133],[35.206,11.112],[35.174,11.094],[35.153,11.065],[35.108,11.036],[35.093,11.014],[35.064,11.022],[35.033,11.018],[35,10.986],[35,11.3],[37.6,11.3]]];
+const EXT=[[35.0,9.5],[39.9,18.4]],MW=800,mer=a=>Math.log(Math.tan(Math.PI/4+a*Math.PI/360));
+const MH=Math.round(MW*(mer(EXT[1][0])-mer(EXT[0][0]))/((EXT[1][1]-EXT[0][1])*Math.PI/180));
+const ll2px=(la,lo)=>[(lo-EXT[0][1])/(EXT[1][1]-EXT[0][1])*MW,(mer(EXT[1][0])-mer(la))/(mer(EXT[1][0])-mer(EXT[0][0]))*MH];
+const px2ll=(x,y)=>[(2*Math.atan(Math.exp(mer(EXT[1][0])+(mer(EXT[0][0])-mer(EXT[1][0]))*(y+.5)/MH))-Math.PI/2)*180/Math.PI,EXT[0][1]+(EXT[1][1]-EXT[0][1])*(x+.5)/MW];
+let landMask=null;
+function isLand(la,lo){
+ if(!landMask){const c=document.createElement("canvas");c.width=MW;c.height=MH;const x=c.getContext("2d");x.fillStyle="#000";COAST.forEach(r=>{x.beginPath();r.forEach(([a,b],i)=>{const p=ll2px(a,b);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();x.fill()});const d=x.getImageData(0,0,MW,MH).data;landMask=new Uint8Array(MW*MH);for(let i=0;i<landMask.length;i++)landMask[i]=d[i*4+3]>100?1:0}
+ const p=ll2px(la,lo);return p[0]<0||p[1]<0||p[0]>=MW||p[1]>=MH||landMask[(p[1]|0)*MW+(p[0]|0)]===1;
 }
-function applyLock(){
-  if(!map)return;
-  ['dragging','touchZoom'].forEach(function(k){if(map[k]){if(LAY.lock)map[k].disable();else map[k].enable();}});
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const PAL={wave:["#e6f7fa","#a8e6ef","#5fd0e0","#f5e27a","#ffb347","#ff6b6b","#b3202f"].map(hex),wind:["#eef6fb","#c5e3f3","#8cc8ea","#9fb0ee","#c59be0","#ee86b4"].map(hex)};
+function lut(st){const o=new Uint8Array(768);for(let i=0;i<256;i++){const p=i/255*(st.length-1),a=Math.min(st.length-2,p|0),f=p-a;for(let c=0;c<3;c++)o[i*3+c]=st[a][c]+(st[a+1][c]-st[a][c])*f}return o}
+const LUT={wave:lut(PAL.wave),wind:lut(PAL.wind)};
+let NV={};
+function nodeVals(kind,k){
+ const key=kind+k;if(NV[key])return NV[key];if(Object.keys(NV).length>60)NV={};
+ const n=GRID.length,s=new Float32Array(n),u=new Float32Array(n),v=new Float32Array(n);let sum=0,c=0;
+ for(let i=0;i<n;i++){const g=D.G[i];let val,dir,sp;
+  if(kind==="wave"){val=g.m.wave_height[k];dir=g.m.wave_direction[k];const t=g.m.wave_period[k];sp=Number.isFinite(t)&&val>0?9.81*t/(4*Math.PI):0}
+  else{val=g.w.wind_speed_10m[k];dir=g.w.wind_direction_10m[k];sp=Number.isFinite(val)?val/3.6:0}
+  s[i]=Number.isFinite(val)?val:NaN;if(Number.isFinite(val)){sum+=val;c++}
+  if(Number.isFinite(dir)&&sp){const r=dir*Math.PI/180;u[i]=-Math.sin(r)*sp;v[i]=Math.cos(r)*sp}}
+ const mean=c?sum/c:0;for(let i=0;i<n;i++)if(!Number.isFinite(s[i]))s[i]=mean;
+ return NV[key]={s,u,v};
 }
-function renderMapBar(){
-  var b=$('#mapbar');
-  b.innerHTML='<button class="chip'+(LAY.wind?' on':'')+'" data-lay="wind">💨 Vento</button><button class="chip'+(LAY.wave?' on':'')+'" data-lay="wave">🌊 Onde</button><button class="chip'+(LAY.spots?' on':'')+'" data-lay="spots">📍 Spot</button><button class="chip" data-lay="zoom">'+(LAY.zoom==='sicilia'?'🔍 Golfo di Palermo':'🔍 Tutta la Sicilia')+'</button><button class="chip'+(LAY.lock?'':' on')+'" data-lay="lock">'+(LAY.lock?'🔒 Mappa bloccata':'✋ Muovi mappa')+'</button>';
+function bil(a,la,lo){const gi=Math.max(0,Math.min(6.999,(la-36)/.4)),gj=Math.max(0,Math.min(9.999,(lo-11.8)/.4)),i=gi|0,j=gj|0,fy=gi-i,fx=gj-j,p=i*11+j;return(a[p]*(1-fx)+a[p+1]*fx)*(1-fy)+(a[p+11]*(1-fx)+a[p+12]*fx)*fy}
+let RW=null,surfCv=null,surfCtx=null,surface=null;
+function prepRaster(){
+ const n=MW*MH;RW={p:new Uint16Array(n),fx:new Float32Array(n),fy:new Float32Array(n)};
+ for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const [la,lo]=px2ll(x,y),gi=Math.max(0,Math.min(6.999,(la-36)/.4)),gj=Math.max(0,Math.min(9.999,(lo-11.8)/.4)),i=gi|0,j=gj|0,fy=gi-i,fx=gj-j,q=y*MW+x;RW.p[q]=i*11+j;RW.fx[q]=fx*fx*(3-2*fx);RW.fy[q]=fy*fy*(3-2*fy)}
+ surfCv=document.createElement("canvas");surfCv.width=MW;surfCv.height=MH;surfCtx=surfCv.getContext("2d");
 }
+function drawSurface(){
+ if(!RW)prepRaster();const kind=R.layer==="wind"?"wind":"wave",a=nodeVals(kind,curK()).s,max=kind==="wind"?60:1.5,L=LUT[kind],im=surfCtx.createImageData(MW,MH),d=im.data,n=MW*MH;
+ for(let q=0;q<n;q++){const p=RW.p[q],fx=RW.fx[q],fy=RW.fy[q],v=(a[p]*(1-fx)+a[p+1]*fx)*(1-fy)+(a[p+11]*(1-fx)+a[p+12]*fx)*fy,l=Math.max(0,Math.min(255,(v/max*255)|0))*3,o=q*4;d[o]=L[l];d[o+1]=L[l+1];d[o+2]=L[l+2];d[o+3]=255}
+ surfCtx.putImageData(im,0,0);const url=surfCv.toDataURL("image/jpeg",.92);
+ if(surface)surface.setUrl(url);else surface=L_.imageOverlay(url,EXT,{pane:"surface",interactive:false}).addTo(map);
+}
+let map=null,pins={},flowPane=null,flowCv=null,flowRaf=null,flow=null,lastTick=0;
+const R={layer:"both",speed:1,timer:null};
+function buildField(kind,w,h){
+ const nv=nodeVals(kind,curK()),step=14,cols=Math.ceil(w/step)+1,rws=Math.ceil(h/step)+1,f=new Array(cols*rws).fill(null);
+ for(let y=0;y<rws;y++)for(let x=0;x<cols;x++){const ll=map.containerPointToLatLng([x*step,y*step]);if(isLand(ll.lat,ll.lng))continue;const u=bil(nv.u,ll.lat,ll.lng),v=bil(nv.v,ll.lat,ll.lng);if(Math.hypot(u,v)>=.1)f[y*cols+x]={u:u*3,v:v*3}}
+ return{step,cols,rws,f};
+}
+const at=(f,x,y)=>{const cx=Math.round(x/f.step),cy=Math.round(y/f.step);return cx<0||cy<0||cx>=f.cols||cy>=f.rws?null:f.f[cy*f.cols+cx]};
+function spawn(kind){for(let i=0;i<25;i++){const x=Math.random()*flow.w,y=Math.random()*flow.h;if(at(flow.fields[kind],x,y))return{kind,x,y,age:Math.random()*4,t:[]}}return null}
+function stopFlow(){if(flowRaf){cancelAnimationFrame(flowRaf);flowRaf=null}if(flow)flow.ctx.clearRect(0,0,flow.w,flow.h);flow=null}
+function refreshField(){if(flow)for(const k of Object.keys(flow.fields))flow.fields[k]=buildField(k,flow.w,flow.h)}
+function startFlow(){
+ stopFlow();if(!map||!D||!D.T.length||!D.G.length)return;const root=map.getContainer(),w=root.clientWidth,h=root.clientHeight;if(!w||!h)return;
+ if(!flowPane){flowPane=map.createPane("flow");flowPane.style.zIndex=450;flowCv=document.createElement("canvas");flowCv.className="flowcv";flowPane.appendChild(flowCv)}
+ L_.DomUtil.setPosition(flowCv,map.containerPointToLayerPoint([0,0]));
+ const dpr=Math.min(2,window.devicePixelRatio||1);flowCv.width=w*dpr;flowCv.height=h*dpr;flowCv.style.width=w+"px";flowCv.style.height=h+"px";
+ const ctx=flowCv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);flow={ctx,w,h,fields:{},ps:[]};
+ if(R.layer!=="wind")flow.fields.wave=buildField("wave",w,h);if(R.layer!=="wave")flow.fields.wind=buildField("wind",w,h);
+ const kinds=Object.keys(flow.fields),N=Math.max(50,Math.min(260,Math.round(w*h/2400)));for(let n=0;n<N;n++){const p=spawn(kinds[n%kinds.length]);if(p)flow.ps.push(p)}
+ flowRaf=requestAnimationFrame(tick);
+}
+function tick(now){
+ flowRaf=requestAnimationFrame(tick);if(!flow||document.hidden||!$("#sheet").hidden||now-lastTick<33)return;
+ const dt=Math.min(.07,(now-lastTick)/1000);lastTick=now;const {ctx,w,h}=flow;ctx.clearRect(0,0,w,h);
+ flow.ps.forEach((p,n)=>{const v=at(flow.fields[p.kind],p.x,p.y);
+  if(!v||p.age>6){const q=spawn(p.kind);if(q)flow.ps[n]=q;else{p.age=0;p.t=[]}return}
+  p.x+=v.u*dt;p.y+=v.v*dt;p.age+=dt;p.t.push([p.x,p.y]);if(p.t.length>22)p.t.shift();if(p.t.length<2)return;
+  const col=p.kind==="wind"?"11,79,108":"192,38,211",a=p.t[0],g=ctx.createLinearGradient(a[0],a[1],p.x,p.y);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(1,`rgba(${col},.9)`);
+  ctx.strokeStyle=g;ctx.lineWidth=p.kind==="wind"?1.5:2.4;ctx.lineCap="round";ctx.beginPath();p.t.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()});
+}
+function pinIcon(s){const f=feat(s,curK()),c=scColor(f?f.sc:null);return L_.divIcon({className:"",iconSize:[0,0],html:`<div class="sp${s.id===S.spot?" sel":""}" style="--c:${c}"><i class="dot"></i><div class="pl" style="left:${s.lab[0]}px;top:${s.lab[1]}px"><b>${s.short}</b><span>${f?f.sc+" · "+fmt(f.wave)+" m":"—"}</span></div></div>`})}
+function popupFor(s){const f=feat(s,curK()),d=document.createElement("div");d.innerHTML=`<b>${s.name}</b><br>`+(f?`Onde ${fmt(f.wave)} m · periodo ${fmt(f.period,0)} s<br>Vento ${fmt(f.wind,0)} km/h da ${card(f.windDir)}<br>Punteggio bagno ${f.sc}/100 · ${verdict(f.sc)}`:"Previsione non disponibile");const b=document.createElement("button");b.type="button";b.className="btn";b.textContent="Apri spot";b.style.marginTop="8px";b.onclick=()=>{map.closePopup();setSel({spot:s});$("#secCond").scrollIntoView({behavior:"smooth",block:"start"})};d.appendChild(b);return d}
+function renderDays(){const days=[...new Set(D.T.map(t=>t.slice(0,10)))].slice(0,7);["#mapDays"].forEach(id=>{const box=$(id);box.replaceChildren();days.forEach(d=>{const b=document.createElement("button");b.type="button";b.dataset.d=d;b.textContent=d===S.today?"Oggi":dayName(d,{weekday:"short"})+" "+Number(d.slice(8));b.onclick=()=>setSel({date:d});box.appendChild(b)})})}
+function legend(){const w=R.layer==="wind",lg=$("#mLegend");$("#legendBar").style.background="linear-gradient(90deg,"+PAL[w?"wind":"wave"].map(c=>`rgb(${c})`).join(",")+")";$("#legendTicks").innerHTML=(w?["0","12","24","36","48","60+ km/h"]:["0","0,25","0,5","0,75","1","1,25","1,5+ m"]).map(x=>`<span>${x}</span>`).join("");$("#legendTitle").textContent=w?"Velocità del vento":"Altezza delle onde";$("#legendFlow").innerHTML=(R.layer!=="wind"?'<span><i style="background:rgb(192,38,211)"></i>Scie viola = onde</span>':"")+(R.layer!=="wave"?'<span><i style="background:rgb(11,79,108)"></i>Scie blu = vento</span>':"")}
 function renderMap(){
-  renderMapBar();
-  $('#mapWhen').textContent=dayLabel(S.date,true)+' · '+pad(S.hour)+':00';
-  initMap();if(!map)return;
-  var i=idx(S.date,S.hour);
-  [gWind,gWave,gSpots].forEach(function(g){g.clearLayers();map.removeLayer(g);});
-  if(LAY.wind&&i>=0){
-    D.gwx.forEach(function(p){
-      var v=p.ws[i],d=p.wd[i];if(v==null||d==null)return;
-      L.marker([p.lat,p.lon],{icon:arrowIcon((d+180)%360,10+Math.min(v,40)*0.5,getCss('--wind','#0b4f6c'),Math.round(v)),interactive:false,keyboard:false}).addTo(gWind);
-    });
-    gWind.addTo(map);
-  }
-  if(LAY.wave&&i>=0){
-    D.gmar.forEach(function(p){
-      var v=p.hm[i],d=p.dir[i];if(v==null||d==null)return;
-      L.marker([p.lat,p.lon],{icon:arrowIcon((d+180)%360,10+Math.min(v,2.5)*8,getCss('--wave','#c026d3'),fmt1(v)+'m'),interactive:false,keyboard:false}).addTo(gWave);
-    });
-    gWave.addTo(map);
-  }
-  if(LAY.spots){
-    SPOTS.forEach(function(s){
-      var c=calcAt(s,i),sc=c?c.score:'–',col=c?scoreColor(c.score):'#94a3b8';
-      var ic=L.divIcon({className:'sp'+(s.id===S.spot?' sel':''),iconSize:[28,28],iconAnchor:[14,14],html:'<div class="dot" style="background:'+col+'">'+sc+'</div><div class="nm">'+s.name+'</div>'});
-      var m=L.marker([s.lat,s.lon],{icon:ic,zIndexOffset:s.id===S.spot?1000:0});
-      m.on('click',function(){setState({spot:s.id});});
-      m.addTo(gSpots);
-    });
-    gSpots.addTo(map);
-  }
+ if(!map)return;const k=curK();if(k<0||!D||!D.G.length)return;
+ $("#mSlider").value=k;$("#mTime").textContent=dayName(S.date,{weekday:"short",day:"numeric",month:"short"})+" · "+pad2(S.hour)+":00";
+ $("#mPrev").disabled=k<=D.K0;$("#mNext").disabled=k>=D.T.length-1;
+ document.querySelectorAll("#mapDays button").forEach(b=>b.classList.toggle("active",b.dataset.d===S.date));
+ drawSurface();spots.forEach(s=>{const p=pins[s.id];if(!p)return;p.setIcon(pinIcon(s));if(p.isPopupOpen())p.getPopup().setContent(popupFor(s))});refreshField();
 }
-function getCss(v,fb){var x=getComputedStyle(document.documentElement).getPropertyValue(v).trim();return x||fb;}
+function stepK(d){const k=curK()+d;if(k<D.K0||k>=D.T.length)return false;const t=D.T[k];setSel({date:t.slice(0,10),hour:+t.slice(11,13)});return true}
+function play(on){clearInterval(R.timer);R.timer=null;$("#mPlay").textContent=on?"❚❚ Pausa":"▶ Play";if(on)R.timer=setInterval(()=>{if(document.hidden||!$("#sheet").hidden)return;if(!stepK(1))play(false)},1000/R.speed)}
+function seg(id,attr,fn){$(id).querySelectorAll("button[data-"+attr+"]").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button[data-"+attr+"]").forEach(x=>x.classList.toggle("active",x===b));fn(b.dataset[attr])})}
+const L_=window.L;
+let userMoved=false;
+function fitSicily(){userMoved=false;map.fitBounds([[36.45,12.2],[38.55,15.8]],{paddingTopLeft:[6,78],paddingBottomRight:[6,44]})}
+function fitSpots(){userMoved=true;map.fitBounds([[37.9,12.45],[38.35,14.2]],{paddingTopLeft:[20,80],paddingBottomRight:[20,40]})}
+function initMap(){
+ map=L_.map("map",{scrollWheelZoom:false,zoomSnap:.25,zoomDelta:.5,maxZoom:11,maxBounds:EXT,maxBoundsViscosity:1});
+ map.createPane("surface").style.zIndex=350;map.createPane("land").style.zIndex=360;
+ const BD=[[1,11.3],[1,18.4],[1,9.5],[0,35],[0,39.9],[0,37.6]],bd=(a,b)=>BD.some(([i,v])=>Math.abs(a[i]-v)<.002&&Math.abs(b[i]-v)<.002);
+ COAST.forEach(r=>{L_.polygon(r,{pane:"land",className:"landfill",stroke:false,fillColor:"#e3dccb",fillOpacity:1,interactive:false}).addTo(map);const segs=[];let cur=[];for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];if(bd(a,b)){if(cur.length)segs.push(cur);cur=[]}else{if(!cur.length)cur.push(a);cur.push(b)}}if(cur.length)segs.push(cur);L_.polyline(segs,{pane:"land",className:"landp",color:"#0e7490",weight:1.2,interactive:false,smoothFactor:.8}).addTo(map)});
+ [["Palermo",38.116,13.361],["Catania",37.502,15.087],["Messina",38.194,15.554],["Siracusa",37.075,15.287],["Trapani",38.018,12.514],["Agrigento",37.311,13.577],["Gela",37.06,14.25],["Marsala",37.80,12.43]].forEach(c=>L_.marker([c[1],c[2]],{interactive:false,keyboard:false,icon:L_.divIcon({className:"",iconSize:[0,0],html:`<span class="city">${c[0]}</span>`})}).addTo(map));
+ spots.forEach(s=>{pins[s.id]=L_.marker([s.lat,s.lon],{icon:pinIcon(s),title:s.name,alt:s.name,zIndexOffset:1000}).addTo(map).bindPopup(()=>popupFor(s),{minWidth:170})});
+ map.attributionControl.addAttribution("Dati: Open-Meteo · Costa: Natural Earth");
+ map.setMinZoom(6);fitSicily();
+ map.on("movestart zoomstart",stopFlow);map.on("moveend",()=>{if(D&&D.T.length)startFlow()});
+ if(window.ResizeObserver)new ResizeObserver(()=>{map.invalidateSize();if(!userMoved)fitSicily()}).observe($("#map"));
+ map.on("dragstart",()=>{userMoved=true});$("#map").addEventListener("click",e=>{if(e.target.closest(".leaflet-control-zoom"))userMoved=true});
+}
 
 /* --- andamento vento --- */
 function renderWind(){
@@ -1337,7 +1427,7 @@ function renderWeek(){
 
 function renderAll(){
   if(!D)return;
-  NOW=romeNow();
+  NOW=romeNow();S.today=NOW.date;
   renderHead();renderProg();renderTop();renderCond();renderMap();renderWind();renderWaves();renderComp();renderWeek();
 }
 
@@ -1407,18 +1497,11 @@ function importCal(file){
 /* ---------- eventi ---------- */
 document.addEventListener('click',function(e){
   var t=e.target;
-  var el=t.closest?t.closest('[data-spot],[data-date],[data-hm],[data-now],[data-best],[data-lay],[data-i],[data-rate],[data-del]'):null;
+  var el=t.closest?t.closest('[data-spot],[data-date],[data-hm],[data-now],[data-best],[data-i],[data-rate],[data-del]'):null;
   if(!el)return;
   if(el.dataset.i!=null&&el.classList.contains('hit')){selectByIndex(+el.dataset.i);return;}
   if(el.dataset.rate){calRating=+el.dataset.rate;renderCalInfo();return;}
   if(el.dataset.del){CAL.obs=CAL.obs.filter(function(o){return o.id!==el.dataset.del;});saveCal();computeOffs();renderCalInfo();renderAll();return;}
-  if(el.dataset.lay){
-    var k=el.dataset.lay;
-    if(k==='zoom'){LAY.zoom=LAY.zoom==='sicilia'?'golfo':'sicilia';renderMapBar();setMapView();}
-    else if(k==='lock'){LAY.lock=!LAY.lock;applyLock();renderMapBar();}
-    else{LAY[k]=!LAY[k];renderMap();}
-    return;
-  }
   if(el.dataset.hm){setState({hour:clamp(S.hour+(+el.dataset.hm),0,23)});return;}
   if(el.dataset.now){NOW=romeNow();setState({date:NOW.date,hour:NOW.hour});return;}
   if(el.dataset.best){setState({hour:+el.dataset.best});return;}
@@ -1461,17 +1544,20 @@ function refresh(manual){
   if(loading)return;loading=true;
   $('#upd').textContent='Aggiorno le previsioni…';
   fetchAll().then(function(r){
-    saveCache(r);setData(r);renderAll();
+    saveCache(r);setData(r);afterData();
     if(manual)toast('Previsioni aggiornate');
-  }).catch(function(){
+  }).catch(function(e){
+    try{console.error("refresh: "+(e&&e.stack||e));}catch(_){}
     if(D){renderHead();$('#upd').textContent+=' · offline (dati precedenti)';if(manual)toast('Impossibile aggiornare');}
     else showError('Impossibile scaricare le previsioni. Controlla la connessione e riprova.');
   }).then(function(){loading=false;});
 }
 function start(){
   loadCal();computeOffs();
+  wireMap();
+  if(!window.L){st("Libreria cartografica non disponibile: la mappa è disattivata, il resto dell'app funziona.");}else{try{initMap();}catch(e){st("Mappa non disponibile ("+e.message+"): il resto dell'app funziona.");}}
   var c=loadCache();
-  if(c){try{setData(c);renderAll();var d=new Date(c.ts);$('#upd').textContent+=' (dati salvati)';}catch(e){D=null;}}
+  if(c){try{setData(c);afterData();var d=new Date(c.ts);$('#upd').textContent+=' (dati salvati)';}catch(e){D=null;}}
   else{$('#secProg').innerHTML='<div class="mute">Scarico le previsioni…</div>';}
   refresh(false);
   document.addEventListener('visibilitychange',function(){
